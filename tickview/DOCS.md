@@ -42,3 +42,11 @@ Auf dem Handy soll der Chart automatisch ohne seitliche Leisten erscheinen. Tool
 ## 0.1.3 – Deutsch
 
 Oben in der horizontal scrollbaren Menüleiste DE auswählen (neben CS und EN). Bei neuen Profilen ohne Sprachwahl ist DE Standard. Bestehende Sprache bleibt erhalten. Menüs, Zeichenwerkzeuge und häufige Indikator- und Alarmtexte sind auf Deutsch; fehlende Übersetzungen verwenden Englisch. Zahlen und Datumsangaben in den Chart-Formatierern verwenden de-AT, nicht jedoch zwingend alle Achsen und Dialoge. Keine Änderungen an der Datenbank oder an den gespeicherten Zeichnungen. Vor dem Update sichern; der Geräte-Funktionstest steht aus.
+
+## 0.2.0 – HA-Push
+
+In TickView Einstellungen (Zahnrad) → HA-Push-Benachrichtigungen → Geräte auswählen → Empfänger speichern → Test senden. Nur gespeicherte Geräte werden angesprochen. Danach im jeweiligen Alarm HA-Push-Benachrichtigungen aktivieren und speichern. Bestehende Alarme sind zunächst deaktiviert **für HA-Push**, nicht für ihre bisherigen Kanäle. Über HA-Push deaktivieren werden alle Empfänger gelöscht. Geräte werden anhand ihrer registrierten notify.mobile_app_* Aktionen angezeigt. Kein zusätzliches Konto, API-Schlüssel oder Automatisierung erforderlich. Die Companion-App muss registriert sein und Benachrichtigungen erlauben.
+
+TickView nutzt die lokale Supervisor-Core-API mit dem automatisch bereitgestellten Token. Die dafür erforderliche Core-API-Berechtigung ist umfassender als die konkret verwendeten Endpunkte; nur vertrauenswürdige Add-ons installieren. Der Token bleibt serverseitig. Der Android-Kanal heißt TickView Trading. Zustellung hängt von Datenquelle, HA und Companion-Push-Infrastruktur ab. HA-API-Erfolg bestätigt die Annahme der Aktion, nicht den Empfang am Handy. Ein Test ist erforderlich.
+
+Preisalarme und Alarme an einzelnen unterstützten Linien (z. B. Trendlinie, horizontale Linie) verwenden den vorhandenen Alarmdienst auch bei geschlossener Oberfläche. Parallelkanäle sind nicht direkt als Alarmziel verfügbar; einzelne Trendlinien als Grenzen verwenden. Auslösung bei Kerzenschluss ist im vorhandenen Alarmdialog möglich. Zusätzliche EMA/SMA-, RSI- und Volumensignale folgen separat; vorhandene Indikator-Signalalarme bleiben nutzbar. Keine automatische Orderausführung. Vor dem Update sichern; der Geräte-Funktionstest steht aus.

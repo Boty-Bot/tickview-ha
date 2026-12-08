@@ -18,8 +18,11 @@ COPY mobile.css /opt/ha-mobile.css
 COPY mobile.js /opt/ha-mobile.js
 COPY ha_de.py /opt/ha_de.py
 COPY test_ha_de.py /opt/test_ha_de.py
+COPY ha_notify.py /opt/ha_notify.py
+COPY ha_notify_dialog.py /opt/ha_notify_dialog.py
+COPY test_ha_notify.py /opt/test_ha_notify.py
 RUN python /opt/patch_upstream.py && pip install --no-cache-dir -r requirements.txt && pip check
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY run.sh /run.sh
-RUN chmod 755 /run.sh && python -m compileall -q main.py tickview && PYTHONPATH=/opt/tickview python /opt/test_ha_de.py && nginx -t
+RUN chmod 755 /run.sh && python -m compileall -q main.py tickview && PYTHONPATH=/opt/tickview python /opt/test_ha_de.py && PYTHONPATH=/opt/tickview python /opt/test_ha_notify.py && nginx -t
 CMD ["/run.sh"]

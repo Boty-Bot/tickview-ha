@@ -10,3 +10,5 @@ bleibt im Image enthalten. Diese Verpackung ist unabhängig vom Originalprojekt.
 Siehe DOCS.md für Nutzung und Grenzen.
 
 Version 0.1.2 korrigiert die mobile Darstellung; der Gerätetest steht noch aus.
+
+Version 0.2.0: optionaler HA-Push für bestehende Alarmtypen; Empfänger und jeden Alarm ausdrücklich aktivieren. Siehe Dokumentation.

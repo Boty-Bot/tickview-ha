@@ -386,3 +386,29 @@ DE = {
     "Chart": "Chart",
     "OK": "OK"
 }
+
+DE.update({
+    "HA push notifications": "HA-Push-Benachrichtigungen",
+    "Loading HA devices…": "HA-Geräte werden geladen…",
+    "Select only the devices that should receive trading alerts.": "Nur Geräte auswählen, die Trading-Alarme erhalten sollen.",
+    "No mobile notification devices found.": "Keine mobilen Benachrichtigungsgeräte gefunden.",
+    "HA API unavailable. Check the app permissions and Companion registration.": "HA-Schnittstelle nicht erreichbar. App-Berechtigungen und Companion-Registrierung prüfen.",
+    "HA recipients saved.": "HA-Empfänger gespeichert.",
+    "HA push disabled.": "HA-Push deaktiviert.",
+    "Sending test to saved recipients…": "Test wird an gespeicherte Empfänger gesendet…",
+    "Test notification from TickView.": "Testbenachrichtigung von TickView.",
+    "Select recipients, save, then send a test. Enable HA push separately on each alert.": "Empfänger auswählen, speichern, dann Test senden. HA-Push bei jedem Alarm separat aktivieren.",
+    "Refresh devices": "Geräte aktualisieren",
+    "Save recipients": "Empfänger speichern",
+    "Disable HA push": "HA-Push deaktivieren",
+    "No external notification channel enabled.": "Kein externer Benachrichtigungskanal aktiviert.",
+    "Crossing": "Kreuzung",
+    "Crossing Up": "Kreuzung nach oben",
+    "Crossing Down": "Kreuzung nach unten",
+    "Greater Than": "Größer als",
+    "Less Than": "Kleiner als",
+    "Only Once": "Nur einmal",
+    "Once Per Bar": "Einmal pro Kerze",
+    "Once Per Bar Close": "Einmal bei Kerzenschluss",
+    "Once Per Minute": "Einmal pro Minute"
+})

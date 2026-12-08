@@ -88,3 +88,30 @@ replace("tickview/ui/main_window.py", "ui.label(\"Text alignment\"",
 replace("tickview/ui/main_window.py", "ui.label(\"Sync in layout\"",
         "ui.label(tr(\"Sync in layout\")")
 copyfile('/opt/ha_de.py', 'tickview/ha_de.py')
+
+# Local Home Assistant notification bridge
+replace("tickview/logic/alerts.py", "        \"telegram\": bool(source.get(\"telegram\", DEFAULT_NOTIFY[\"telegram\"])),",
+        "        **({\"ha\": True} if source.get(\"ha\") is True else {}),\n        \"telegram\": bool(source.get(\"telegram\", DEFAULT_NOTIFY[\"telegram\"])),")
+
+replace("tickview/services/alerts.py", "        return delivery\n",
+        "        if notify.get(\"ha\") is True:\n            from tickview.services.ha_notify import send\n            delivery.extend(await send(self._cache, event, test=telegram_prefix.startswith(\"🧪\")))\n        return delivery\n")
+
+replace("tickview/ui/main_window.py", "            alert_notify_telegram.value = bool(notify.get(\"telegram\"))",
+        "            alert_notify_ha.value = notify.get(\"ha\") is True\n            alert_notify_telegram.value = bool(notify.get(\"telegram\"))")
+
+replace("tickview/ui/main_window.py", "                \"telegram\": alert_notify_telegram.value,",
+        "                \"ha\": bool(alert_notify_ha.value),\n                \"telegram\": alert_notify_telegram.value,")
+
+replace("tickview/ui/main_window.py", "                alert_notify_telegram = ui.checkbox(\"Telegram\")",
+        "                alert_notify_ha = ui.checkbox(tr(\"HA push notifications\"))\n                alert_notify_telegram = ui.checkbox(\"Telegram\")")
+
+replace("tickview/ui/main_window.py", "    ibkr_data_dialog = build_ibkr_data_dialog()",
+        "    ibkr_data_dialog = build_ibkr_data_dialog()\n    from tickview.ui.ha_notify_dialog import build_ha_dialog\n    open_ha_dialog = build_ha_dialog(cache)")
+
+replace("tickview/ui/main_window.py", "        settings_header(settings_dialog, \"Settings\")",
+        "        settings_header(settings_dialog, tr(\"Settings\"))\n        ui.button(tr(\"HA push notifications\"), icon=\"notifications\", on_click=open_ha_dialog).props(\"outline no-caps\")")
+
+replace("tickview/ui/main_window.py", "ui.notify(tr(\"Test alertu: Telegram ani webhook nejsou zapnuté.\"), type=\"info\")",
+        "ui.notify(tr(\"No external notification channel enabled.\"), type=\"info\")")
+copyfile('/opt/ha_notify.py', 'tickview/services/ha_notify.py')
+copyfile('/opt/ha_notify_dialog.py', 'tickview/ui/ha_notify_dialog.py')

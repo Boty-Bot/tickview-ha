@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- Local Home Assistant mobile notification bridge using the Supervisor Core API.
+- Settings dialog discovers mobile_app notify actions; explicit saved recipients, test and disable buttons.
+- Per-alert HA push checkbox defaults to off, including existing alerts; no broadcast.
+- Existing upstream price, supported individual drawing-line and indicator-signal alerts use the existing background engine. Channel edges and additional EMA/SMA, RSI and volume signals are not implemented in this release.
+- Android channel TickView Trading; HA API access enabled (broad Core API permission, used by bridge only for discovery and selected notify actions).
+- Mocked routing test included in Docker build; real HA and push delivery tests pending.
+- Same database, upstream revision and mobile UI.
+
 ## 0.1.3
 
 - Optional German interface (DE), with English fallback for untranslated texts. 385 German lookup entries; not a complete localization.
