@@ -1,4 +1,4 @@
-# TickView für Home Assistant – experimentelle Version 0.1.0
+# TickView für Home Assistant – experimentelle Version 0.1.1
 
 Das inoffizielle Add-on installiert das Originalprojekt TickView von
 https://github.com/svopex/TickView und passt es für Home Assistant Ingress an.
@@ -22,12 +22,15 @@ Realtime-Versprechen. TickView verwaltet keine echten Orders. HA-Push-Alarme
 sind nicht Bestandteil dieser ersten Version; TickView hat eigene Webhook-Alarme.
 
 ## Teststatus / mögliche Probleme
-Der vollständige Docker-Build, die ARM64-Paketinstallation, der tatsächliche
-Ingress-Websocket, mobile Bedienung und Synchronisierung konnten nicht live
-getestet werden. Beim Installieren wird der aktuelle main-Branch von GitHub
-geladen (kein fest gepinntes Release). Die genaue Revision erscheint beim Start
-im Protokoll. Wenn sich die erwarteten Quellcodezeilen ändern, stoppt der Build bewusst.
+Version 0.1.0 wurde auf ARM64 installiert und gestartet. Der Build und das Update auf 0.1.1 sowie die geräteübergreifende Synchronisierung sind noch nicht live getestet. Die Upstream-Revision ist jetzt auf 8056c2f193ebdfdf64c2223ac44e1ebc7756013a (TickView 0.9.1) fixiert und erscheint beim Start im Protokoll. Bei unerwarteten Quellcodezeilen stoppt der Build bewusst.
 
 Bei Fehlern: Installationsfehler / Supervisor-Protokoll bzw. Add-on-Protokoll
 kopieren. Bei leerem Chart Browser-Konsole und Netzwerkfehler prüfen. Bei
 fehlenden Zeichnungen Layout, Symbol und Datenquelle vergleichen, neu laden.
+
+
+## Mobile Ansicht (0.1.1)
+
+Auf schmalen Bildschirmen startet die Ansicht ohne seitliche Werkzeugleisten. Oben auf Tools tippen, um die Zeichenwerkzeuge und den rechten Bereich wieder einzublenden. Ein erneuter Tipp schafft wieder Platz für den Chart. Die obere Leiste lässt sich horizontal wischen; Symbol, Zeitintervall, Indikatoren, Sprache und Einstellungen bleiben darüber erreichbar. Der rechte Bereich liegt auf Mobilgeräten über dem Chart und lässt sich über sein aktives Symbol schließen. Auf großen Desktop-Bildschirmen bleibt die ursprüngliche Darstellung erhalten. Der Ansichtsmodus ist nur für die aktuelle Seite und verändert keine Datenbankeinstellung.
+
+Vor dem Update TickView sichern. Danach am PC und Handy dieselbe Aktie, Datenquelle und dasselbe Layout öffnen und vorhandene Trendlinien vergleichen. Änderungen an Datenbank oder Datenpfad sind in dieser Version nicht vorgesehen.

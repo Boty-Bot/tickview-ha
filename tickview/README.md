@@ -1,7 +1,7 @@
 # TickView HA (inoffiziell)
 
 Lokales Home-Assistant-Add-on für aarch64 (Raspberry Pi 5) und amd64.
-Experimentell, nicht auf einem echten HA-System getestet.
+Experimentell. Version 0.1.0 lief auf einem Raspberry Pi 5; Version 0.1.1 ist noch nicht auf dem Gerät getestet.
 
 Upstream: https://github.com/svopex/TickView (Apache-2.0).
 Das Originalprojekt wird beim Docker-Build heruntergeladen. Dessen Lizenzdatei
