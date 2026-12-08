@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3
+
+- Embed the exact patched chart JS in the HTML head instead of requesting the potentially stale static chart asset through ingress. The full script is evaluated once; its exported API carries a build marker.
+- Build-time assertions verify that the chart export and inline script are present and safe to embed. If missing, the UI diagnostic reports the build marker and whether the script element is present.
+- Full patched JavaScript evaluated with mocked browser globals, both exported toggles exercised. Actual HA runtime/browser not tested.
+- Sidebar configuration retains the documented MDI chart-line icon; existing panels may need re-registration in HA. No custom PNG support in the standard sidebar. No changes to persistent data.
+
 ## 0.3.2
 
 - Use ordinary NiceGUI Python on_click callbacks with awaited chart JavaScript calls. Show success or diagnostic error toasts, including missing API, uninitialized chart and timeout.

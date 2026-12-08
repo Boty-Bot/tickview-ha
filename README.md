@@ -42,3 +42,7 @@ LOG und VRVP sind direkt an die Chart-API angebunden. Mock-Test für beide Umsch
 ## 0.3.2 – Button-Diagnose und Seitenleiste
 
 LOG und VRVP nutzen reguläre NiceGUI-Klickcallbacks mit Rückmeldung (Ein/Aus oder Fehler). In der HA-Seitenleiste wird mdi:chart-line konfiguriert. Bei einem bereits vorhandenen Eintrag Seitenleistenanzeige aus- und wieder einschalten. Keine Datenmigration. Gerätetest ausstehend.
+
+## 0.3.3 – Chart-Datei direkt eingebettet
+
+Der gepatchte Chart-Code wird direkt in der HTML-Seite eingebettet, um alte JS-Dateien aus dem Ingress-/Browser-Cache zu umgehen. Die Fehlerdiagnose zeigt den Chart-Build und ob das Script-Element vorhanden ist. Die HA-Seitenleiste nutzt weiterhin das dokumentierte MDI-Symbol chart-line. Gerätetest offen; keine Datenmigration.
