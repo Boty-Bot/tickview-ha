@@ -38,3 +38,7 @@ Vor dem Update TickView sichern. Danach am PC und Handy dieselbe Aktie, Datenque
 ## 0.1.2 – Mobile Hotfix
 
 Auf dem Handy soll der Chart automatisch ohne seitliche Leisten erscheinen. Tools blendet die Leisten wieder ein. Die Watchlist kann dann über ihr Symbol rechts geschlossen werden. Der mobile Modus wird im Browser erkannt und verändert keine Datenbankeinstellung. Die Desktopansicht bleibt bei großen Nicht-Touch-Bildschirmen unverändert. Update und Trendlinien auf dem Gerät überprüfen. Deutsche Übersetzung folgt separat.
+
+## 0.1.3 – Deutsch
+
+Oben in der horizontal scrollbaren Menüleiste DE auswählen (neben CS und EN). Bei neuen Profilen ohne Sprachwahl ist DE Standard. Bestehende Sprache bleibt erhalten. Menüs, Zeichenwerkzeuge und häufige Indikator- und Alarmtexte sind auf Deutsch; fehlende Übersetzungen verwenden Englisch. Zahlen und Datumsangaben in den Chart-Formatierern verwenden de-AT, nicht jedoch zwingend alle Achsen und Dialoge. Keine Änderungen an der Datenbank oder an den gespeicherten Zeichnungen. Vor dem Update sichern; der Geräte-Funktionstest steht aus.

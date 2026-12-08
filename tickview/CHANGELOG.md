@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- Optional German interface (DE), with English fallback for untranslated texts. 385 German lookup entries; not a complete localization.
+- German is the default when no language setting is stored. Existing language settings are retained.
+- German-Austrian number and date formatting in chart formatters; not every dialog or native price-axis label is localized.
+- Same mobile fixes, upstream commit and persistent data path; no migration.
+- Language smoke test included in Docker build. Device test pending.
+
 ## 0.1.2
 
 - Mobile hotfix: include CSS and controller directly in the page head instead of relying on the external stylesheet.

@@ -16,8 +16,10 @@ RUN git init . \
 COPY patch_upstream.py /opt/patch_upstream.py
 COPY mobile.css /opt/ha-mobile.css
 COPY mobile.js /opt/ha-mobile.js
+COPY ha_de.py /opt/ha_de.py
+COPY test_ha_de.py /opt/test_ha_de.py
 RUN python /opt/patch_upstream.py && pip install --no-cache-dir -r requirements.txt && pip check
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY run.sh /run.sh
-RUN chmod 755 /run.sh && python -m compileall -q main.py tickview && nginx -t
+RUN chmod 755 /run.sh && python -m compileall -q main.py tickview && PYTHONPATH=/opt/tickview python /opt/test_ha_de.py && nginx -t
 CMD ["/run.sh"]

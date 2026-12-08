@@ -17,3 +17,7 @@ Version 0.1.0 wurde auf einem Raspberry Pi 5 installiert und gestartet. Version 
 ## 0.1.2 mobile hotfix
 
 Fix for the compressed chart and non-working Tools toggle reported on Android in 0.1.1. Same upstream revision and data path. Mobile CSS/JS are embedded in the page. Real device testing pending; make an app backup before updating.
+
+## 0.1.3 – Deutsch
+
+Optional German UI with English fallback; German for new profiles. Existing language preference remains. Select DE in the top bar. Chart date/number formatters use de-AT. Not all dialogs or indicators are translated. Same data path and mobile CSS/JS; backup before update. Device test pending.

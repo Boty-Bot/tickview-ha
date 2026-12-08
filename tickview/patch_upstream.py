@@ -27,7 +27,7 @@ replace("main.py", "ui.run(title=\"TickView\", port=args.port,",
         "ui.run(title=\"TickView\", host=\"127.0.0.1\", port=args.port,")
 
 replace("tickview/ui/main_window.py", "    with ui.column().classes(\"page-root w-full\") as page_root:\n        with ui.row().classes(\"topbar w-full\"):",
-        "    with ui.column().classes(\"page-root w-full\") as page_root:\n        with ui.row().classes(\"topbar w-full\"):\n            ui.button(\"Tools\", icon=\"fullscreen\", color=None).props(\n                \"flat dense no-caps\"\n            ).classes(\"ha-mobile-focus\").tooltip(\"Toggle chart-only view / tools\")")
+        "    with ui.column().classes(\"page-root w-full\") as page_root:\n        with ui.row().classes(\"topbar w-full\"):\n            ui.button(tr(\"Tools\"), icon=\"fullscreen\", color=None).props(\n                \"flat dense no-caps\"\n            ).classes(\"ha-mobile-focus\").tooltip(tr(\"Toggle chart-only view / tools\"))")
 
 replace("tickview/ui/main_window.py", "        + \"\".join(f'<script src=\"static/{name}?v={STATIC_VERSION}\"></script>' for name in STATIC_SCRIPTS)",
         "        + \"\".join(f'<script src=\"static/{name}?v={STATIC_VERSION}\"></script>' for name in STATIC_SCRIPTS)\n        + '<style id=\"ha-mobile-css\">' + (STATIC_DIR / \"ha-mobile.css\").read_text(encoding=\"utf-8\") + \"</style>\"\n        + '<script id=\"ha-mobile-controller\">' + (STATIC_DIR / \"ha-mobile.js\").read_text(encoding=\"utf-8\") + \"</script>\"")
@@ -35,3 +35,56 @@ replace("tickview/ui/main_window.py", "        + \"\".join(f'<script src=\"stati
 # Embed the assets into the HTML head; no extra browser requests are necessary.
 copyfile("/opt/ha-mobile.css", "tickview/ui/static/ha-mobile.css")
 copyfile("/opt/ha-mobile.js", "tickview/ui/static/ha-mobile.js")
+
+# German translation overlay; keep original Czech and English catalogs intact.
+replace("tickview/i18n.py", "LANGUAGES = {\"cs\": \"Čeština\", \"en\": \"English\"}",
+        "LANGUAGES = {\"cs\": \"Čeština\", \"en\": \"English\", \"de\": \"Deutsch\"}")
+
+replace("tickview/i18n.py", "_language = DEFAULT_LANGUAGE\n",
+        "_language = \"de\"\n")
+
+replace("tickview/i18n.py", "cache.get_setting(LANGUAGE_SETTING, DEFAULT_LANGUAGE)",
+        "cache.get_setting(LANGUAGE_SETTING, \"de\")")
+
+replace("tickview/i18n.py", "    return catalog().get(text, text)",
+        "    english = catalog().get(text, text)\n    if _language == \"de\":\n        from tickview.ha_de import DE\n        return DE.get(english, english)\n    return english")
+
+replace("tickview/i18n.py", "    return catalog().get(f\"{context}|{text}\") or tr(text)",
+        "    english = catalog().get(f\"{context}|{text}\")\n    if _language == \"de\" and english:\n        from tickview.ha_de import DE\n        return DE.get(english, english)\n    return english or tr(text)")
+
+replace("tickview/i18n.py", "    words = js.EN if language != DEFAULT_LANGUAGE else {}",
+        "    words = js.EN if language != DEFAULT_LANGUAGE else {}\n    if language == \"de\":\n        from tickview.ha_de import DE\n        words = {key: DE.get(value, value) for key, value in words.items()}")
+
+replace("tickview/ui/static/lightweight_chart.js", "new Intl.NumberFormat('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })",
+        "new Intl.NumberFormat(window.TV_LANG === 'de' ? 'de-AT' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })")
+
+replace("tickview/ui/static/lightweight_chart.js", "const DATE_LOCALE = window.TV_LANG === 'en' ? 'en-US' : 'cs-CZ';",
+        "const DATE_LOCALE = window.TV_LANG === 'de' ? 'de-AT' : window.TV_LANG === 'en' ? 'en-US' : 'cs-CZ';")
+
+replace("tickview/ui/main_window.py", "ui.label(\"Save layout\"",
+        "ui.label(tr(\"Save layout\")")
+
+replace("tickview/ui/main_window.py", "ui.label(\"Autosave\"",
+        "ui.label(tr(\"Autosave\")")
+
+replace("tickview/ui/main_window.py", "ui.label(\"Save indicator template…\"",
+        "ui.label(tr(\"Save indicator template…\")")
+
+replace("tickview/ui/main_window.py", "ui.button(\"Alert\"",
+        "ui.button(tr(\"Alert\")")
+
+replace("tickview/ui/main_window.py", "ui.label(\"Chart snapshot\"",
+        "ui.label(tr(\"Chart snapshot\")")
+
+replace("tickview/ui/main_window.py", "ui.button(\"Watchlist\"",
+        "ui.button(tr(\"Watchlist\")")
+
+replace("tickview/ui/main_window.py", "ui.label(\"Symbol\"",
+        "ui.label(tr(\"Symbol\")")
+
+replace("tickview/ui/main_window.py", "ui.label(\"Text alignment\"",
+        "ui.label(tr(\"Text alignment\")")
+
+replace("tickview/ui/main_window.py", "ui.label(\"Sync in layout\"",
+        "ui.label(tr(\"Sync in layout\")")
+copyfile('/opt/ha_de.py', 'tickview/ha_de.py')
