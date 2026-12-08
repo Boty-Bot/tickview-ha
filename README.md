@@ -13,3 +13,7 @@ Home Assistant erkennt Änderungen der Versionsnummer in `tickview/config.yaml`.
 ## Status
 
 Version 0.1.0 wurde auf einem Raspberry Pi 5 installiert und gestartet. Version 0.1.1 ergänzt eine mobile Darstellung und fixiert den Upstream-Commit 8056c2f193ebdfdf64c2223ac44e1ebc7756013a (TickView 0.9.1). Der neue Build und das Update wurden noch nicht auf HA OS getestet. Keine offizielle TickView- oder Home-Assistant-Veröffentlichung.
+
+## 0.1.2 mobile hotfix
+
+Fix for the compressed chart and non-working Tools toggle reported on Android in 0.1.1. Same upstream revision and data path. Mobile CSS/JS are embedded in the page. Real device testing pending; make an app backup before updating.

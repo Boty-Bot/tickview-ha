@@ -34,3 +34,7 @@ fehlenden Zeichnungen Layout, Symbol und Datenquelle vergleichen, neu laden.
 Auf schmalen Bildschirmen startet die Ansicht ohne seitliche Werkzeugleisten. Oben auf Tools tippen, um die Zeichenwerkzeuge und den rechten Bereich wieder einzublenden. Ein erneuter Tipp schafft wieder Platz für den Chart. Die obere Leiste lässt sich horizontal wischen; Symbol, Zeitintervall, Indikatoren, Sprache und Einstellungen bleiben darüber erreichbar. Der rechte Bereich liegt auf Mobilgeräten über dem Chart und lässt sich über sein aktives Symbol schließen. Auf großen Desktop-Bildschirmen bleibt die ursprüngliche Darstellung erhalten. Der Ansichtsmodus ist nur für die aktuelle Seite und verändert keine Datenbankeinstellung.
 
 Vor dem Update TickView sichern. Danach am PC und Handy dieselbe Aktie, Datenquelle und dasselbe Layout öffnen und vorhandene Trendlinien vergleichen. Änderungen an Datenbank oder Datenpfad sind in dieser Version nicht vorgesehen.
+
+## 0.1.2 – Mobile Hotfix
+
+Auf dem Handy soll der Chart automatisch ohne seitliche Leisten erscheinen. Tools blendet die Leisten wieder ein. Die Watchlist kann dann über ihr Symbol rechts geschlossen werden. Der mobile Modus wird im Browser erkannt und verändert keine Datenbankeinstellung. Die Desktopansicht bleibt bei großen Nicht-Touch-Bildschirmen unverändert. Update und Trendlinien auf dem Gerät überprüfen. Deutsche Übersetzung folgt separat.

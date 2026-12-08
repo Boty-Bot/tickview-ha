@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2
+
+- Mobile hotfix: include CSS and controller directly in the page head instead of relying on the external stylesheet.
+- Detect narrow screens and mobile/touch devices; use document-level view state.
+- Tools button toggles the chart-only mode locally, without server round-trip.
+- Compact header, overlay watchlist, and chart resizing after toolbar changes.
+- Same pinned upstream revision and unchanged persistent database path. No migration.
+- Patch anchors checked; real Android/HA runtime test still pending.
+
 ## 0.1.1
 
 - Mobile chart-only view by default; Tools button toggles drawing toolbar and side panels.

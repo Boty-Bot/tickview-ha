@@ -1,5 +1,5 @@
 name: TickView
-version: '0.1.1'
+version: '0.1.2'
 slug: tickview
 description: 'Open-source Börsencharts mit zentral gespeicherten Zeichnungen (experimentell)'
 url: https://github.com/Boty-Bot/tickview-ha

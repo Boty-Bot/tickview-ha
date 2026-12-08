@@ -15,6 +15,7 @@ RUN git init . \
     && rm -rf .git
 COPY patch_upstream.py /opt/patch_upstream.py
 COPY mobile.css /opt/ha-mobile.css
+COPY mobile.js /opt/ha-mobile.js
 RUN python /opt/patch_upstream.py && pip install --no-cache-dir -r requirements.txt && pip check
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY run.sh /run.sh

@@ -8,3 +8,5 @@ Das Originalprojekt wird beim Docker-Build heruntergeladen. Dessen Lizenzdatei
 bleibt im Image enthalten. Diese Verpackung ist unabhängig vom Originalprojekt.
 
 Siehe DOCS.md für Nutzung und Grenzen.
+
+Version 0.1.2 korrigiert die mobile Darstellung; der Gerätetest steht noch aus.
