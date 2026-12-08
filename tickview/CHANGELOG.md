@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- LOG switches all main price charts between normal and logarithmic scales, retaining browser-local preferences. Indicator panes are unchanged.
+- VRVP switches on a visible-range volume profile on the right, with 64 price rows, 70% value area and POC. Recalculates on pan, zoom and live candle changes. Candle volume is distributed uniformly over each candle's high-low range, not actual trade-by-price/order-flow data. No volume yields a message.
+- Custom TickView logo in the desktop app header, HA add-on icon/logo, and new Material Design sidebar icon (HA sidebar accepts MDI, not custom PNG).
+- Same pinned upstream, storage path and database schema; no migration. Browser preferences are local to the device/browser, not synced between devices.
+- Anchor checks, JavaScript syntax and sample profile totals validated against the pinned source; real HA build, mobile UI and log chart testing pending.
+
 ## 0.2.0
 
 - Local Home Assistant mobile notification bridge using the Supervisor Core API.
