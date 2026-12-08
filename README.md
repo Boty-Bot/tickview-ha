@@ -34,3 +34,7 @@ Preisalarme und Alarme an einzelnen unterstützten Linien (z. B. Trendlinie, hor
 ## 0.3.0 – Chart-Skalierung und Volumenprofil
 
 Oben in der Chart-Leiste: **LOG** schaltet die Hauptpreisachsen zwischen linear und logarithmisch um; **VRVP** zeigt das Volumen nach Preisniveau am rechten Rand des sichtbaren Bereichs. Einstellungen bleiben lokal im Browser erhalten. Das Profil nutzt 64 Preiszeilen und 70 % Value Area; die POC-Linie markiert die größte Volumenzone. Die Verteilung ist aus OHLCV-Kerzen geschätzt, keine echten Einzeltransaktionen nach Preis. Ohne Volumendaten wird kein Profil gezeichnet. Das Add-on erhält ein Logo und ein MDI-Seitenleistensymbol. Datenpfad und Upstream bleiben gleich. Vor dem Update sichern; HA-Laufzeit noch nicht getestet.
+
+## 0.3.1 – Button-Hotfix
+
+LOG und VRVP sind direkt an die Chart-API angebunden. Mock-Test für beide Umschalter erfolgreich; echter Gerätetest ausstehend. Kein Datenbankwechsel.

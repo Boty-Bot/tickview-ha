@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- Fix LOG/VRVP buttons by binding NiceGUI component click events directly to an exported chart API instead of relying on DOM click bubbling.
+- Immediate pressed-state feedback; browser-local preferences and redraw retained.
+- Patched JavaScript syntax, patch anchors and isolated mocked toggle logic tested; real HA browser test pending.
+- Same data path and upstream revision; no database migration.
+
 ## 0.3.0
 
 - LOG switches all main price charts between normal and logarithmic scales, retaining browser-local preferences. Indicator panes are unchanged.
