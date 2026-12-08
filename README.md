@@ -38,3 +38,7 @@ Oben in der Chart-Leiste: **LOG** schaltet die Hauptpreisachsen zwischen linear 
 ## 0.3.1 – Button-Hotfix
 
 LOG und VRVP sind direkt an die Chart-API angebunden. Mock-Test für beide Umschalter erfolgreich; echter Gerätetest ausstehend. Kein Datenbankwechsel.
+
+## 0.3.2 – Button-Diagnose und Seitenleiste
+
+LOG und VRVP nutzen reguläre NiceGUI-Klickcallbacks mit Rückmeldung (Ein/Aus oder Fehler). In der HA-Seitenleiste wird mdi:chart-line konfiguriert. Bei einem bereits vorhandenen Eintrag Seitenleistenanzeige aus- und wieder einschalten. Keine Datenmigration. Gerätetest ausstehend.

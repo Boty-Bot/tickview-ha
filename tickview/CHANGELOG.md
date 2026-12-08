@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- Use ordinary NiceGUI Python on_click callbacks with awaited chart JavaScript calls. Show success or diagnostic error toasts, including missing API, uninitialized chart and timeout.
+- Use mdi:chart-line in the HA sidebar; the HA ingress panel supports MDI icons only, not the custom PNG. If an existing sidebar entry is stale, toggle Show in sidebar off/on and reload HA.
+- Verified exact upstream patch anchors and JavaScript syntax; real HA browser test pending.
+- No database or data-directory change.
+
 ## 0.3.1
 
 - Fix LOG/VRVP buttons by binding NiceGUI component click events directly to an exported chart API instead of relying on DOM click bubbling.
